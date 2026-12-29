@@ -14,8 +14,10 @@ the aim is the paid zone (top 50), not first place.
   `ETH-PERP.HYPERLIQUID`, `SOL-PERP.HYPERLIQUID`), prices from
   Hyperliquid public `allMids` (predicted.gg sends no prices;
   `/v1/markets` returns empty for these symbols). This round scores
-  spot or perps; we run perps only, reusing the proven perps-week-01
-  bot (same venue, same MPPM scoring, same fee structure).
+  spot or perps; we run perps only. The code was written fresh for
+  this round (same venue, same MPPM scoring, same fee structure as
+  the proven perps-week-01 bot) so the entry satisfies the kit's
+  own_work rule: no line of another entry's code is copied.
 - **Signal**: 4-period vs 12-period moving average on 5-minute closes.
   Fast > slow by >0.4% → long; fast < slow by >0.4% → flat (we never
   short). Needs 12 closes (~55 min warm-up at 5-min cycles).
@@ -40,10 +42,10 @@ the aim is the paid zone (top 50), not first place.
 
 ## Tag accounting
 
-- Probe orders are placed AFTER the freeze, with the final commit8
-  tags, so they count as tagged (unlike the perps round, where 2
-  probes placed before the freeze counted as untagged). The live bot
-  must still reach ≥10 fills total and ≥80% tagged.
+- Probe orders mf1.2b01e3d2.1–2 were placed under the first push's
+  commit8 and count as untagged vs the submitted commit (same as the
+  perps round, where 2 probes placed before the freeze counted as
+  untagged). The live bot needs ≥8 tagged accepted orders for ≥80%.
 - The `mf1:` bind order is excluded from `orders_accepted`, so it
   never counts against the ratio.
 - `tag_seq` persists in `state.json` (outside the repo), so a restart
